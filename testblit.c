@@ -8,6 +8,8 @@ extern int blit_rel(long * src, long * dst, long len, long * bound, long cur);
 extern int blit_dmb_2(long * src, long * dst, long len, long * bound, long cur);
 extern int blit_dmb_4(long * src, long * dst, long len, long * bound, long cur);
 extern int blit_dmb_5(long * src, long * dst, long len, long * bound, long cur);
+extern int blit_stlr(long * src, long * dst, long len, long * bound, long cur);
+extern int blit_stlur(long * src, long * dst, long len, long * bound, long cur);
 
 #define LEN 100000
 #define REPETITIONS 1000
@@ -27,6 +29,10 @@ int main(int argc, char ** argv)
     fn = blit_dmb_5;
   else if (argc >= 2 && strcmp(argv[1], "rel") == 0)
     fn = blit_rel;
+  else if (argc >= 2 && strcmp(argv[1], "stlr") == 0)
+    fn = blit_stlr;
+  else if (argc >= 2 && strcmp(argv[1], "stlur") == 0)
+    fn = blit_stlur;
   else {
     fprintf(stderr, "Unknown function.  Usage: testblit <function name>\n");
     return 2;

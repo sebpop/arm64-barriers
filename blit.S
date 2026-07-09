@@ -4,6 +4,9 @@
 #define G(x) x
 #endif
 
+#ifndef __APPLE__
+	.arch armv8.4-a
+#endif
 	.text
 	.align	3
         .global G(blit_dmb)
@@ -250,3 +253,68 @@ L638:
 	ret
 	.cfi_endproc
 
+
+	.text
+	.align	3
+        .global G(blit_stlr)
+G(blit_stlr):
+	.cfi_startproc
+	sub	sp, sp, #16
+	.cfi_adjust_cfa_offset	16
+	.cfi_offset 30, -8
+	str	x30, [sp, #8]
+L740:
+        add     x2, x2, x2
+        add     x2, x2, #1
+	orr	x5, xzr, #1
+L739:
+	cmp	x5, x2
+	b.ge	L738
+	add	x7, x1, x5, lsl #2
+        sub     x7, x7, #4
+	add	x8, x0, x5, lsl #2
+	ldr	x9, [x8, #-4]
+	stlr	x9, [x7, 0]
+	add	x5, x5, #2
+	ldr	x16, [x3, #0]
+	cmp	x4, x16
+	b.hi	L739
+L738:
+	orr	x0, xzr, #1
+	ldr	x30, [sp, #8]
+	add	sp, sp, #16
+	.cfi_adjust_cfa_offset	-16
+	ret
+	.cfi_endproc
+
+	.text
+	.align	3
+        .global G(blit_stlur)
+G(blit_stlur):
+	.cfi_startproc
+	sub	sp, sp, #16
+	.cfi_adjust_cfa_offset	16
+	.cfi_offset 30, -8
+	str	x30, [sp, #8]
+L840:
+        add     x2, x2, x2
+        add     x2, x2, #1
+	orr	x5, xzr, #1
+L839:
+	cmp	x5, x2
+	b.ge	L838
+	add	x7, x1, x5, lsl #2
+	add	x8, x0, x5, lsl #2
+	ldr	x9, [x8, #-4]
+	stlur	x9, [x7, #-4]
+	add	x5, x5, #2
+	ldr	x16, [x3, #0]
+	cmp	x4, x16
+	b.hi	L839
+L838:
+	orr	x0, xzr, #1
+	ldr	x30, [sp, #8]
+	add	sp, sp, #16
+	.cfi_adjust_cfa_offset	-16
+	ret
+	.cfi_endproc

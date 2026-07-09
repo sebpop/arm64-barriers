@@ -1,0 +1,3 @@
+testblit
+*.o
+bench.py
